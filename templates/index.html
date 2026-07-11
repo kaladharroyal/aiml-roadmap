@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML Mastery Roadmap</title>
+<script>
+// If not authenticated and not in guest mode, redirect to login page immediately
+if (!localStorage.getItem('aiml_roadmap_token') && localStorage.getItem('aiml_roadmap_guest_mode') !== 'true') {
+  window.location.href = '/login';
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #07090f;
+  --card: #0f1420;
+  --card2: #151c2c;
+  --border: #1c2840;
+  --text: #dde4f0;
+  --muted: #5a6a85;
+  --faint: #1a2235;
+  --p1: #4f8ef7;
+  --p2: #22d3ee;
+  --p3: #a78bfa;
+  --p4: #34d399;
+  --p5: #fb923c;
+  --p6: #f87171;
+  --p7: #f472b6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.hero {
+  padding: 48px 24px 36px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79,142,247,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--p1);
+  margin-bottom: 14px;
+  opacity: 0.9;
+}
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(120deg, #4f8ef7 0%, #a78bfa 50%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.15;
+}
+.hero-sub {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap {
+  max-width: 900px;
+  margin: 24px auto 0;
+  background: var(--faint);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4f8ef7, #a78bfa, #22d3ee);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+.progress-label {
+  max-width: 900px;
+  margin: 8px auto 0;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 0;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  padding: 28px 0 28px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+.sidebar-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 14px;
+  padding-left: 4px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 3px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.nav-item:hover { background: var(--faint); color: var(--text); border-color: var(--border); }
+.nav-item.active { background: var(--faint); color: var(--text); border-color: var(--border); }
+.nav-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.nav-progress {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ── MAIN CONTENT ── */
+.main {
+  flex: 1;
+  padding: 28px 28px 80px;
+  min-width: 0;
+}
+
+/* ── PHASE CARD ── */
+.phase-card {
+  margin-bottom: 28px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: background 0.15s;
+}
+.phase-header:hover { background: rgba(255,255,255,0.02); }
+.phase-header.open { border-bottom-color: var(--border); }
+.phase-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.phase-title-text {
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+}
+.phase-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.phase-timeline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+.phase-count {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+.chevron {
+  width: 18px; height: 18px;
+  color: var(--muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.chevron.open { transform: rotate(180deg); }
+
+/* ── PHASE BODY ── */
+.phase-body { display: none; padding: 20px 22px 24px; }
+.phase-body.open { display: block; }
+
+/* ── MODULE ── */
+.module {
+  margin-bottom: 22px;
+}
+.module:last-child { margin-bottom: 0; }
+.module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.module-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.1px;
+}
+.resources-toggle {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  cursor: pointer;
+  background: var(--faint);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.resources-toggle:hover { color: var(--text); border-color: var(--muted); }
+
+/* ── TASK ITEM ── */
+.task-list { list-style: none; }
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+  user-select: none;
+  margin-bottom: 2px;
+}
+.task-item:hover { background: var(--faint); }
+.task-cb {
+  width: 17px; height: 17px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  background: transparent;
+}
+.task-item.done .task-cb {
+  border-color: currentColor;
+  background: currentColor;
+}
+.task-item.done .task-cb::after {
+  content: '✓';
+  font-size: 10px;
+  color: #07090f;
+  font-weight: 700;
+}
+.task-label {
+  font-size: 13.5px;
+  color: #b8c4d8;
+  line-height: 1.45;
+  flex: 1;
+  transition: color 0.15s;
+}
+.task-item.done .task-label {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--border);
+}
+.new-badge {
+  font-size: 9px;
+  background: rgba(52,211,153,0.12);
+  color: #34d399;
+  border: 1px solid rgba(52,211,153,0.25);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── RESOURCES PANEL ── */
+.resources-panel {
+  display: none;
+  margin-top: 10px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.resources-panel.open { display: block; }
+.resources-section-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  margin-bottom: 8px;
+  margin-top: 12px;
+}
+.resources-section-title:first-child { margin-top: 0; }
+.resource-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.12s;
+  margin-bottom: 3px;
+  border: 1px solid transparent;
+}
+.resource-link:hover { background: var(--faint); border-color: var(--border); }
+.resource-icon {
+  width: 22px; height: 22px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.yt { background: rgba(239,68,68,0.15); }
+.web { background: rgba(79,142,247,0.15); }
+.doc { background: rgba(167,139,250,0.15); }
+.course { background: rgba(251,146,60,0.15); }
+.resource-desc { font-size: 11px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+
+/* ── DIVIDER ── */
+.module-divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+
+/* ── RESET / STATS ── */
+.stats-bar {
+  display: flex;
+  gap: 16px;
+  padding: 16px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--faint);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.stat { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.stat strong { color: var(--text); font-weight: 600; }
+.btn-reset {
+  margin-left: auto;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-reset:hover { color: var(--text); border-color: var(--muted); }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 16px 14px 60px; }
+  .phase-header { padding: 14px 16px; }
+  .phase-body { padding: 14px 14px 18px; }
+}
+
+/* ── CLOUD SYNC MODULE ── */
+.hero-sync-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s;
+  z-index: 10;
+}
+.hero-sync-btn:hover {
+  background: var(--faint);
+  border-color: var(--muted);
+}
+.hero-sync-btn.logged-in {
+  cursor: default;
+}
+.hero-sync-btn.logged-in:hover {
+  background: var(--card);
+  border-color: var(--border);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  display: inline-block;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.status-dot.active {
+  background: var(--p4);
+  box-shadow: 0 0 8px var(--p4);
+}
+
+/* ── GUEST WARNING BANNER ── */
+.guest-warning-banner {
+  background: rgba(251, 146, 60, 0.1);
+  border: 1px solid rgba(251, 146, 60, 0.25);
+  color: var(--p5);
+  padding: 12px 18px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 1.4;
+  z-index: 100;
+  position: relative;
+  font-weight: 500;
+}
+.guest-warning-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.guest-warning-btn-login {
+  color: var(--bg);
+  background: var(--p5);
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  transition: opacity 0.15s;
+  display: inline-block;
+}
+.guest-warning-btn-login:hover {
+  opacity: 0.9;
+}
+.guest-warning-close {
+  background: none;
+  border: none;
+  color: var(--p5);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+.guest-warning-close:hover {
+  color: var(--text);
+}
+
+/* ── AUTH MODAL ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 9, 15, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 360px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  transform: scale(0.95);
+  transition: transform 0.25s ease;
+  position: relative;
+}
+.modal-overlay.open .modal-card {
+  transform: scale(1);
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 18px;
+  transition: color 0.15s;
+}
+.modal-close:hover {
+  color: var(--text);
+}
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  background: linear-gradient(120deg, #4f8ef7, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.modal-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.modal-tab {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.modal-tab.active {
+  color: var(--text);
+  border-bottom: 2px solid var(--p1);
+  font-weight: 600;
+}
+.form-group {
+  margin-bottom: 14px;
+}
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.form-control {
+  width: 100%;
+  background: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.form-control:focus {
+  border-color: var(--p1);
+}
+.error-msg {
+  color: var(--p6);
+  font-size: 12px;
+  margin-top: 8px;
+  display: none;
+}
+.modal-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--p1), var(--p3));
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-top: 12px;
+}
+.modal-submit:hover {
+  opacity: 0.9;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sync-btn" id="heroSyncBtn" title="Connect cloud database">
+    <span class="status-dot" id="syncStatusDot"></span>
+    <span id="syncUserText">Sync to Cloud</span>
+  </div>
+  <div class="eyebrow">YOUR PERSONAL LEARNING TRACKER</div>
+  <h1>AI / ML Mastery Roadmap</h1>
+  <p class="hero-sub">Check off topics as you complete them · Click any module to see curated resources</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="globalBar"></div>
+  </div>
+  <div class="progress-label">
+    <span id="globalDone">0 completed</span>
+    <span id="globalTotal">0 total topics</span>
+  </div>
+</div>
+
+<div class="layout">
+
+<nav class="sidebar">
+  <div class="sidebar-title">PHASES</div>
+  <a class="nav-item" href="#p1"><span class="nav-dot" style="background:var(--p1)"></span>Foundations<span class="nav-progress" id="nav1"></span></a>
+  <a class="nav-item" href="#p2"><span class="nav-dot" style="background:var(--p2)"></span>Data Science<span class="nav-progress" id="nav2"></span></a>
+  <a class="nav-item" href="#p3"><span class="nav-dot" style="background:var(--p3)"></span>Machine Learning<span class="nav-progress" id="nav3"></span></a>
+  <a class="nav-item" href="#p4"><span class="nav-dot" style="background:var(--p4)"></span>Deep Learning<span class="nav-progress" id="nav4"></span></a>
+  <a class="nav-item" href="#p5"><span class="nav-dot" style="background:var(--p5)"></span>NLP & GenAI<span class="nav-progress" id="nav5"></span></a>
+  <a class="nav-item" href="#p6"><span class="nav-dot" style="background:var(--p6)"></span>Deployment<span class="nav-progress" id="nav6"></span></a>
+  <a class="nav-item" href="#p7"><span class="nav-dot" style="background:var(--p7)"></span>Projects<span class="nav-progress" id="nav7"></span></a>
+</nav>
+
+<main class="main" id="mainContent"></main>
+
+</div>
+
+<script>
+const PHASES = [
+  {
+    id:'p1', color:'var(--p1)', emoji:'🔢', title:'Foundations — Math & Programming',
+    timeline:'Weeks 1–4',
+    modules: [
+      {
+        name:'Mathematics for AI/ML',
+        tasks:[
+          {t:'Vectors & Matrices'},
+          {t:'Linear Algebra (eigenvalues, decomposition)', n:true},
+          {t:'Probability & Statistics', n:true},
+          {t:'Calculus & Differentiation'},
+          {t:'Discrete Math'},
+          {t:'Multivariable Calculus & Gradients', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'3Blue1Brown – Essence of Linear Algebra', url:'https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab', desc:'Playlist'},
+            {title:'StatQuest – Statistics & ML Fundamentals', url:'https://www.youtube.com/c/joshstarmer', desc:'Channel'},
+            {title:'3Blue1Brown – Essence of Calculus', url:'https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr', desc:'Playlist'},
+          ],
+          web:[
+            {title:'Khan Academy – Linear Algebra', url:'https://www.khanacademy.org/math/linear-algebra', desc:'Free course'},
+            {title:'Khan Academy – Statistics & Probability', url:'https://www.khanacademy.org/math/statistics-probability', desc:'Free course'},
+            {title:'Mathematics for Machine Learning (Book)', url:'https://mml-book.github.io/', desc:'Free PDF'},
+          ]
+        }
+      },
+      {
+        name:'Python Programming',
+        tasks:[
+          {t:'Syntax, Data Types & Control Flow'},
+          {t:'Functions, Modules & Packages'},
+          {t:'Object-Oriented Programming (OOP)', n:true},
+          {t:'File I/O & Working with APIs', n:true},
+          {t:'Virtual Environments & pip', n:true},
+          {t:'List comprehensions, Generators', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Corey Schafer – Python Beginner to Advanced', url:'https://www.youtube.com/playlist?list=PL-osiE80TeTskrapNbzXhwoFUiLCjGgY7', desc:'Playlist'},
+            {title:'Tech With Tim – Python Full Course', url:'https://www.youtube.com/watch?v=sxTmJE4k0ho', desc:'Video'},
+          ],
+          web:[
+            {title:'W3Schools – Python Tutorial', url:'https://www.w3schools.com/python/', desc:'Reference'},
+            {title:'Python Official Docs', url:'https://docs.python.org/3/tutorial/', desc:'Docs'},
+            {title:'Real Python', url:'https://realpython.com/', desc:'Articles'},
+          ]
+        }
+      },
+      {
+        name:'Git & Version Control',
+        tasks:[
+          {t:'Git init, add, commit, push', n:true},
+          {t:'Branching & Merging', n:true},
+          {t:'GitHub for project hosting', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Fireship – Git in 100 Seconds', url:'https://www.youtube.com/watch?v=hwP7WQkmECE', desc:'Quick intro'},
+            {title:'FreeCodeCamp – Git & GitHub Full Course', url:'https://www.youtube.com/watch?v=RGOj5yH7evk', desc:'Video'},
+          ],
+          web:[
+            {title:'W3Schools – Git Tutorial', url:'https://www.w3schools.com/git/', desc:'Reference'},
+            {title:'Pro Git Book (Free)', url:'https://git-scm.com/book/en/v2', desc:'Free book'},
+          ]
+        }
+      },
+      {
+        name:'Core DSA (Medium Level)',
+        tasks:[
+          {t:'Arrays & Queues'},
+          {t:'Stacks'},
+          {t:'Linked Lists'},
+          {t:'Trees & Binary Search Trees'},
+          {t:'Hash Maps / Dictionaries', n:true},
+          {t:'Graphs & BFS/DFS', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'NeetCode – DSA for Beginners', url:'https://www.youtube.com/watch?v=8hly31xKli0', desc:'Video'},
+            {title:'freeCodeCamp – Data Structures Full Course', url:'https://www.youtube.com/watch?v=RBSGKlAvoiM', desc:'Video'},
+          ],
+          web:[
+            {title:'W3Schools – Data Structures', url:'https://www.w3schools.com/dsa/', desc:'Reference'},
+            {title:'GeeksForGeeks – DSA', url:'https://www.geeksforgeeks.org/data-structures/', desc:'Articles'},
+          ]
+        }
+      },
+    ]
+  },
+  {
+    id:'p2', color:'var(--p2)', emoji:'📊', title:'Data Science & Analysis',
+    timeline:'Weeks 5–8',
+    modules: [
+      {
+        name:'Data Workflow & EDA',
+        tasks:[
+          {t:'Dealing with & sourcing data'},
+          {t:'Exploratory Data Analysis (EDA)', n:true},
+          {t:'Data Cleaning (missing values, duplicates)'},
+          {t:'Feature Engineering', n:true},
+          {t:'Analyse & interpret results'},
+          {t:'Data types & storage formats'},
+        ],
+        resources:{
+          youtube:[
+            {title:'Ken Jee – Data Science Project from Scratch', url:'https://www.youtube.com/watch?v=MpF9HENQjDo', desc:'Video'},
+            {title:'Krish Naik – EDA Full Tutorial', url:'https://www.youtube.com/watch?v=_UO0b8VzHaA', desc:'Video'},
+          ],
+          web:[
+            {title:'Kaggle – Data Cleaning Course', url:'https://www.kaggle.com/learn/data-cleaning', desc:'Free course'},
+            {title:'Towards Data Science – EDA Guide', url:'https://towardsdatascience.com/exploratory-data-analysis-8fc1cb20fd15', desc:'Article'},
+          ]
+        }
+      },
+      {
+        name:'Pandas & NumPy',
+        tasks:[
+          {t:'NumPy arrays, broadcasting, operations'},
+          {t:'Pandas DataFrames & Series'},
+          {t:'Filtering, groupby, merge, pivot'},
+          {t:'Handling missing data with Pandas'},
+          {t:'SciPy for scientific computing', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Corey Schafer – Pandas Tutorial', url:'https://www.youtube.com/playlist?list=PL-osiE80TeTsWmV9i9c58mdDCSskIFdDS', desc:'Playlist'},
+            {title:'Keith Galli – NumPy Complete Tutorial', url:'https://www.youtube.com/watch?v=GB9ByFAIAH4', desc:'Video'},
+          ],
+          web:[
+            {title:'W3Schools – NumPy', url:'https://www.w3schools.com/python/numpy/default.asp', desc:'Reference'},
+            {title:'W3Schools – Pandas', url:'https://www.w3schools.com/python/pandas/default.asp', desc:'Reference'},
+            {title:'Pandas Official Docs', url:'https://pandas.pydata.org/docs/', desc:'Docs'},
+          ]
+        }
+      },
+      {
+        name:'Data Visualization',
+        tasks:[
+          {t:'Matplotlib – line, bar, scatter, histograms'},
+          {t:'Seaborn – heatmaps, pairplots, distributions'},
+          {t:'Plotly – interactive charts', n:true},
+          {t:'Choosing the right chart for the data', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Sentdex – Matplotlib Tutorial', url:'https://www.youtube.com/playlist?list=PLQVvvaa0QuDfefDfXb9Yf0la1fPDKluPF', desc:'Playlist'},
+            {title:'freeCodeCamp – Data Visualization with Python', url:'https://www.youtube.com/watch?v=GPVsHOlRBBI', desc:'Video'},
+          ],
+          web:[
+            {title:'W3Schools – Matplotlib', url:'https://www.w3schools.com/python/matplotlib_intro.asp', desc:'Reference'},
+            {title:'Seaborn Official Docs', url:'https://seaborn.pydata.org/tutorial.html', desc:'Docs'},
+            {title:'Plotly – Getting Started', url:'https://plotly.com/python/getting-started/', desc:'Docs'},
+          ]
+        }
+      },
+      {
+        name:'SQL for Data Science',
+        tasks:[
+          {t:'SELECT, WHERE, GROUP BY, ORDER BY', n:true},
+          {t:'Joins (INNER, LEFT, RIGHT)', n:true},
+          {t:'Subqueries & Window Functions', n:true},
+          {t:'Connecting SQL with Pandas', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Alex the Analyst – SQL for Data Analysts', url:'https://www.youtube.com/watch?v=RSlqWnP-Dy8', desc:'Video'},
+            {title:'freeCodeCamp – SQL Full Course', url:'https://www.youtube.com/watch?v=HXV3zeQKqGY', desc:'Video'},
+          ],
+          web:[
+            {title:'W3Schools – SQL Tutorial', url:'https://www.w3schools.com/sql/', desc:'Reference'},
+            {title:'Mode Analytics – SQL Tutorial', url:'https://mode.com/sql-tutorial/', desc:'Interactive'},
+            {title:'SQLZoo', url:'https://sqlzoo.net/', desc:'Interactive'},
+          ]
+        }
+      },
+    ]
+  },
+  {
+    id:'p3', color:'var(--p3)', emoji:'🤖', title:'Machine Learning',
+    timeline:'Weeks 9–16',
+    modules: [
+      {
+        name:'Supervised Learning',
+        tasks:[
+          {t:'Linear & Logistic Regression', n:true},
+          {t:'Decision Trees & Random Forests', n:true},
+          {t:'Support Vector Machines (SVM)', n:true},
+          {t:'K-Nearest Neighbors (KNN)', n:true},
+          {t:'XGBoost & Gradient Boosting', n:true},
+          {t:'Cross-validation & Model Evaluation', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Krish Naik – Machine Learning Playlist', url:'https://www.youtube.com/playlist?list=PLZoTAELRMXVPBTrWtJkn3wWQxZkmTXGwe', desc:'Playlist'},
+            {title:'StatQuest – ML Algorithms Explained', url:'https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF', desc:'Playlist'},
+          ],
+          web:[
+            {title:'Scikit-learn Official Tutorials', url:'https://scikit-learn.org/stable/tutorial/', desc:'Docs'},
+            {title:'Google ML Crash Course', url:'https://developers.google.com/machine-learning/crash-course', desc:'Free course'},
+            {title:'W3Schools – Machine Learning', url:'https://www.w3schools.com/python/python_ml_getting_started.asp', desc:'Reference'},
+          ]
+        }
+      },
+      {
+        name:'Unsupervised Learning',
+        tasks:[
+          {t:'K-Means Clustering', n:true},
+          {t:'Hierarchical Clustering', n:true},
+          {t:'Principal Component Analysis (PCA)', n:true},
+          {t:'Anomaly Detection', n:true},
+          {t:'Market basket analysis / Association Rules'},
+        ],
+        resources:{
+          youtube:[
+            {title:'StatQuest – K-Means & PCA', url:'https://www.youtube.com/watch?v=4b5d3muPQmA', desc:'Video'},
+            {title:'Sentdex – Unsupervised ML', url:'https://www.youtube.com/playlist?list=PLQVvvaa0QuDfKTOs3Keq_kaG2P55YRn5v', desc:'Playlist'},
+          ],
+          web:[
+            {title:'Scikit-learn – Unsupervised Learning', url:'https://scikit-learn.org/stable/unsupervised_learning.html', desc:'Docs'},
+            {title:'Kaggle – Intro to Machine Learning', url:'https://www.kaggle.com/learn/intro-to-machine-learning', desc:'Free course'},
+          ]
+        }
+      },
+      {
+        name:'Reinforcement Learning',
+        tasks:[
+          {t:'Rewards & Penalties framework'},
+          {t:'Markov Decision Processes', n:true},
+          {t:'Q-Learning algorithm', n:true},
+          {t:'Policy Gradient methods', n:true},
+          {t:'OpenAI Gym environment', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Nicholas Renotte – Reinforcement Learning Full Course', url:'https://www.youtube.com/watch?v=Mut_u40Sqz4', desc:'Video'},
+            {title:'DeepMind x UCL – RL Lectures', url:'https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm', desc:'Playlist'},
+          ],
+          web:[
+            {title:'Spinning Up in Deep RL – OpenAI', url:'https://spinningup.openai.com/en/latest/', desc:'Guide'},
+            {title:'Hugging Face – Deep RL Course', url:'https://huggingface.co/learn/deep-rl-course/unit0/introduction', desc:'Free course'},
+          ]
+        }
+      },
+      {
+        name:'ML Essentials & Best Practices',
+        tasks:[
+          {t:'Bias-Variance Tradeoff', n:true},
+          {t:'Hyperparameter Tuning (GridSearch, Optuna)', n:true},
+          {t:'Feature Selection & Importance', n:true},
+          {t:'Handling Imbalanced Datasets', n:true},
+          {t:'Scikit-learn Pipelines', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Krish Naik – Feature Engineering', url:'https://www.youtube.com/watch?v=6WDFfaYtN6s', desc:'Video'},
+            {title:'Sentdex – Scikit-learn Tutorial', url:'https://www.youtube.com/playlist?list=PLQVvvaa0QuDd0flgGphKCej-9jp-QdzZ3', desc:'Playlist'},
+          ],
+          web:[
+            {title:'Scikit-learn User Guide', url:'https://scikit-learn.org/stable/user_guide.html', desc:'Docs'},
+            {title:'Kaggle – Intermediate ML', url:'https://www.kaggle.com/learn/intermediate-machine-learning', desc:'Free course'},
+          ]
+        }
+      },
+    ]
+  },
+  {
+    id:'p4', color:'var(--p4)', emoji:'🧠', title:'Deep Learning',
+    timeline:'Weeks 17–26',
+    modules: [
+      {
+        name:'Neural Network Fundamentals',
+        tasks:[
+          {t:'Artificial Neural Networks (ANN)'},
+          {t:'Activation Functions (ReLU, Sigmoid, Softmax)', n:true},
+          {t:'Loss Functions & Optimizers', n:true},
+          {t:'Backpropagation explained'},
+          {t:'Dropout & Batch Normalization', n:true},
+          {t:'Overfitting & Regularization', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'3Blue1Brown – Neural Networks (Series)', url:'https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi', desc:'Playlist'},
+            {title:'Andrej Karpathy – Neural Nets Zero to Hero', url:'https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ', desc:'Playlist'},
+          ],
+          web:[
+            {title:'deeplearning.ai – Deep Learning Specialization', url:'https://www.coursera.org/specializations/deep-learning', desc:'Coursera'},
+            {title:'Fast.ai – Practical Deep Learning', url:'https://course.fast.ai/', desc:'Free course'},
+            {title:'Neural Networks & DL (book, free)', url:'http://neuralnetworksanddeeplearning.com/', desc:'Free book'},
+          ]
+        }
+      },
+      {
+        name:'CNNs – Computer Vision',
+        tasks:[
+          {t:'Convolutional layers & Pooling'},
+          {t:'Image classification with CNN'},
+          {t:'Transfer Learning (ResNet, VGG, EfficientNet)', n:true},
+          {t:'Object Detection (YOLO basics)', n:true},
+          {t:'OpenCV for image processing'},
+        ],
+        resources:{
+          youtube:[
+            {title:'Aladdin Persson – PyTorch CNN Tutorial', url:'https://www.youtube.com/watch?v=pDdP0TFzsoQ', desc:'Video'},
+            {title:'sentdex – OpenCV Python', url:'https://www.youtube.com/playlist?list=PLQVvvaa0QuDdttJXlLtAJxJetJcqmqlQq', desc:'Playlist'},
+          ],
+          web:[
+            {title:'CS231n – CNN for Visual Recognition (Stanford)', url:'https://cs231n.github.io/', desc:'Course notes'},
+            {title:'Kaggle – Computer Vision', url:'https://www.kaggle.com/learn/computer-vision', desc:'Free course'},
+          ]
+        }
+      },
+      {
+        name:'RNNs, LSTMs & Sequence Models',
+        tasks:[
+          {t:'Recurrent Neural Networks (RNN)'},
+          {t:'Long Short-Term Memory (LSTM)'},
+          {t:'GRU (Gated Recurrent Unit)', n:true},
+          {t:'Time-series forecasting with RNN', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'StatQuest – RNN & LSTM Clearly Explained', url:'https://www.youtube.com/watch?v=AsNTP8Kwu80', desc:'Video'},
+            {title:'Sentdex – RNN Tutorial', url:'https://www.youtube.com/watch?v=BSpXCRTOLJA', desc:'Video'},
+          ],
+          web:[
+            {title:'Colah\'s Blog – Understanding LSTMs', url:'https://colah.github.io/posts/2015-08-Understanding-LSTMs/', desc:'Article'},
+            {title:'TensorFlow – RNN Guide', url:'https://www.tensorflow.org/guide/keras/rnn', desc:'Docs'},
+          ]
+        }
+      },
+      {
+        name:'GANs & Generative Models',
+        tasks:[
+          {t:'Generative Adversarial Networks (GAN)'},
+          {t:'DCGAN, StyleGAN basics', n:true},
+          {t:'Variational Autoencoders (VAE)', n:true},
+          {t:'Diffusion Models intro', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Aladdin Persson – GAN From Scratch', url:'https://www.youtube.com/watch?v=OljTVUVzPpM', desc:'Video'},
+            {title:'Yannic Kilcher – Diffusion Models Explained', url:'https://www.youtube.com/watch?v=fbLgFrlTnGU', desc:'Video'},
+          ],
+          web:[
+            {title:'Papers with Code – GANs', url:'https://paperswithcode.com/methods/category/generative-adversarial-networks', desc:'Research'},
+            {title:'Hugging Face – Diffusers Library', url:'https://huggingface.co/docs/diffusers/index', desc:'Docs'},
+          ]
+        }
+      },
+      {
+        name:'Frameworks: Keras / PyTorch / TensorFlow',
+        tasks:[
+          {t:'Keras – Sequential & Functional API'},
+          {t:'PyTorch – Tensors, Autograd, Datasets'},
+          {t:'TensorFlow – Keras integration, SavedModel'},
+          {t:'Training on GPU with CUDA', n:true},
+          {t:'Hugging Face Transformers library', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Nicholas Renotte – PyTorch Full Course', url:'https://www.youtube.com/watch?v=mozBidd58VQ', desc:'Video'},
+            {title:'Aladdin Persson – PyTorch Tutorials', url:'https://www.youtube.com/playlist?list=PLhhyoLH6IjfxeoooqP9rhU3HJIAVAJ3Vz', desc:'Playlist'},
+            {title:'TensorFlow – Official Tutorials', url:'https://www.youtube.com/c/TensorFlow', desc:'Channel'},
+          ],
+          web:[
+            {title:'PyTorch Official Tutorials', url:'https://pytorch.org/tutorials/', desc:'Docs'},
+            {title:'TensorFlow Official Tutorials', url:'https://www.tensorflow.org/tutorials', desc:'Docs'},
+            {title:'Keras Documentation', url:'https://keras.io/guides/', desc:'Docs'},
+          ]
+        }
+      },
+    ]
+  },
+  {
+    id:'p5', color:'var(--p5)', emoji:'💬', title:'NLP & Generative AI (LLMs)',
+    timeline:'Weeks 27–36',
+    modules: [
+      {
+        name:'NLP Fundamentals',
+        tasks:[
+          {t:'Tokenization & Text Preprocessing'},
+          {t:'Bag of Words, TF-IDF', n:true},
+          {t:'Word Embeddings (Word2Vec, GloVe)', n:true},
+          {t:'Regex for NLP'},
+          {t:'Named Entity Recognition (NER)', n:true},
+          {t:'Sentiment Analysis', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Krish Naik – NLP Playlist', url:'https://www.youtube.com/playlist?list=PLZoTAELRMXVMdJ5sqbCK2LiM0HhQVWNzm', desc:'Playlist'},
+            {title:'Sentdex – NLP with Python (NLTK)', url:'https://www.youtube.com/playlist?list=PLQVvvaa0QuDf2JswnfiGkliBInZnIC4HL', desc:'Playlist'},
+          ],
+          web:[
+            {title:'W3Schools – Python RegEx', url:'https://www.w3schools.com/python/python_regex.asp', desc:'Reference'},
+            {title:'NLTK Book (Free)', url:'https://www.nltk.org/book/', desc:'Free book'},
+            {title:'spaCy – Advanced NLP', url:'https://spacy.io/usage/spacy-101', desc:'Docs'},
+          ]
+        }
+      },
+      {
+        name:'Transformers & BERT',
+        tasks:[
+          {t:'Attention Mechanism explained', n:true},
+          {t:'Transformer Architecture', n:true},
+          {t:'BERT – Bidirectional Encoder'},
+          {t:'DERT – Detection Transformers'},
+          {t:'Fine-tuning BERT for classification', n:true},
+          {t:'Sentence Transformers & Embeddings', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Yannic Kilcher – "Attention is All You Need" Paper', url:'https://www.youtube.com/watch?v=iDulhoQ2pro', desc:'Video'},
+            {title:'Andrej Karpathy – GPT from scratch', url:'https://www.youtube.com/watch?v=kCc8FmEb1nY', desc:'Video'},
+          ],
+          web:[
+            {title:'Hugging Face – NLP Course (Free)', url:'https://huggingface.co/learn/nlp-course/chapter1/1', desc:'Free course'},
+            {title:'The Illustrated Transformer (Jay Alammar)', url:'https://jalammar.github.io/illustrated-transformer/', desc:'Article'},
+          ]
+        }
+      },
+      {
+        name:'LLMs & Generative AI',
+        tasks:[
+          {t:'LLM concepts (GPT, Claude, Gemini architecture)', n:true},
+          {t:'Prompt Engineering', n:true},
+          {t:'Fine-tuning LLMs (LoRA, QLoRA)', n:true},
+          {t:'Retrieval-Augmented Generation (RAG)', n:true},
+          {t:'Content generation – text, image, video, audio'},
+          {t:'Agents & Tool Use', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'freeCodeCamp – LLM Full Course 2024', url:'https://www.youtube.com/watch?v=ea2W8IogX80', desc:'Video'},
+            {title:'Matt Wolfe – AI & LLM Practical Guides', url:'https://www.youtube.com/@mreflow', desc:'Channel'},
+            {title:'1littlecoder – LangChain Tutorials', url:'https://www.youtube.com/watch?v=nAmC7SoVLd8', desc:'Video'},
+          ],
+          web:[
+            {title:'LangChain – Official Docs', url:'https://python.langchain.com/docs/get_started/introduction', desc:'Docs'},
+            {title:'OpenAI – Prompt Engineering Guide', url:'https://platform.openai.com/docs/guides/prompt-engineering', desc:'Docs'},
+            {title:'Hugging Face – LLM Course', url:'https://huggingface.co/learn', desc:'Free course'},
+          ]
+        }
+      },
+      {
+        name:'NLP Projects',
+        tasks:[
+          {t:'Fake News Detector'},
+          {t:'Bot Detection System'},
+          {t:'Text Summarization (BERT/T5)', n:true},
+          {t:'Build a RAG chatbot', n:true},
+          {t:'Vector DB (Pinecone, Chroma)', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Nicholas Renotte – Fake News Detector Project', url:'https://www.youtube.com/watch?v=j0FeVDgvAkY', desc:'Video'},
+            {title:'Patrick Loeber – RAG from Scratch', url:'https://www.youtube.com/watch?v=tcqEUSNCn8I', desc:'Video'},
+          ],
+          web:[
+            {title:'Kaggle – NLP Competitions', url:'https://www.kaggle.com/competitions?search=nlp', desc:'Practice'},
+            {title:'Pinecone – Vector DB Quickstart', url:'https://docs.pinecone.io/guides/get-started/quickstart', desc:'Docs'},
+          ]
+        }
+      },
+    ]
+  },
+  {
+    id:'p6', color:'var(--p6)', emoji:'🚀', title:'Deployment & MLOps / DevOps',
+    timeline:'Weeks 37–44',
+    modules: [
+      {
+        name:'APIs & Backend for ML',
+        tasks:[
+          {t:'REST API fundamentals', n:true},
+          {t:'FastAPI – build & deploy ML models', n:true},
+          {t:'Flask for ML apps', n:true},
+          {t:'Serving models via API endpoints', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Traversy Media – FastAPI Crash Course', url:'https://www.youtube.com/watch?v=0sOvCWFmrtA', desc:'Video'},
+            {title:'Krish Naik – Flask ML Deployment', url:'https://www.youtube.com/watch?v=MJ1vWb1rGwM', desc:'Video'},
+          ],
+          web:[
+            {title:'FastAPI Official Docs', url:'https://fastapi.tiangolo.com/', desc:'Docs'},
+            {title:'W3Schools – JSON & REST API', url:'https://www.w3schools.com/js/js_json_intro.asp', desc:'Reference'},
+          ]
+        }
+      },
+      {
+        name:'Docker & Containerization',
+        tasks:[
+          {t:'Docker – images, containers, volumes'},
+          {t:'Writing a Dockerfile for ML apps'},
+          {t:'Docker Compose', n:true},
+          {t:'Kubernetes basics', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'TechWorld with Nana – Docker Full Course', url:'https://www.youtube.com/watch?v=3c-iBn73dDE', desc:'Video'},
+            {title:'TechWorld with Nana – Kubernetes Tutorial', url:'https://www.youtube.com/watch?v=X48VuDVv0do', desc:'Video'},
+          ],
+          web:[
+            {title:'Docker Official Docs – Get Started', url:'https://docs.docker.com/get-started/', desc:'Docs'},
+            {title:'Play with Docker (Interactive)', url:'https://labs.play-with-docker.com/', desc:'Interactive'},
+          ]
+        }
+      },
+      {
+        name:'Cloud Deployment (AWS / Azure / GCP)',
+        tasks:[
+          {t:'Deploy on Render (easy start)'},
+          {t:'AWS SageMaker for ML deployment'},
+          {t:'Azure ML Studio', n:true},
+          {t:'Google Cloud Platform (GCP) Vertex AI', n:true},
+          {t:'Digital Ocean – App Platform'},
+          {t:'CI/CD with GitHub Actions', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'freeCodeCamp – AWS Full Course 2024', url:'https://www.youtube.com/watch?v=NhDYbskXRgc', desc:'Video'},
+            {title:'Krish Naik – ML Model Deployment on AWS', url:'https://www.youtube.com/watch?v=ipFUANeStYE', desc:'Video'},
+            {title:'Render – Deploy Python App', url:'https://www.youtube.com/watch?v=bnCOyGaSe84', desc:'Video'},
+          ],
+          web:[
+            {title:'AWS – Machine Learning on SageMaker', url:'https://aws.amazon.com/sagemaker/getting-started/', desc:'Docs'},
+            {title:'Google Cloud – ML Fundamentals', url:'https://cloud.google.com/learn/training/machinelearning-ai', desc:'Free course'},
+            {title:'Render – Getting Started', url:'https://render.com/docs/web-services', desc:'Docs'},
+          ]
+        }
+      },
+      {
+        name:'MLOps & Model Monitoring',
+        tasks:[
+          {t:'MLflow – experiment tracking', n:true},
+          {t:'Weights & Biases (W&B)', n:true},
+          {t:'Model versioning & registry', n:true},
+          {t:'Data pipelines & Airflow basics', n:true},
+          {t:'A/B testing ML models', n:true},
+          {t:'Model drift & monitoring', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'freeCodeCamp – MLOps Full Course', url:'https://www.youtube.com/watch?v=-dJPoLm_gtE', desc:'Video'},
+            {title:'Weights & Biases – Official Tutorials', url:'https://www.youtube.com/c/WeightsBiases', desc:'Channel'},
+          ],
+          web:[
+            {title:'MLflow – Official Docs', url:'https://mlflow.org/docs/latest/index.html', desc:'Docs'},
+            {title:'Made With ML – MLOps Course (Free)', url:'https://madewithml.com/', desc:'Free course'},
+          ]
+        }
+      },
+    ]
+  },
+  {
+    id:'p7', color:'var(--p7)', emoji:'🏗️', title:'Projects & Portfolio',
+    timeline:'Months 6–12',
+    modules: [
+      {
+        name:'Beginner Projects',
+        tasks:[
+          {t:'House Price Prediction (regression)', n:true},
+          {t:'Titanic Survival (classification)', n:true},
+          {t:'Iris Flower Classification', n:true},
+          {t:'Movie Recommendation System', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Krish Naik – End-to-End ML Projects', url:'https://www.youtube.com/playlist?list=PLZoTAELRMXVPS-dOaVbAux22vzqdGoac4', desc:'Playlist'},
+            {title:'Ken Jee – Data Science Portfolio Guide', url:'https://www.youtube.com/watch?v=1PAy6d16ADQ', desc:'Video'},
+          ],
+          web:[
+            {title:'Kaggle – Getting Started Competitions', url:'https://www.kaggle.com/competitions?hostSegment=gettingStarted', desc:'Practice'},
+            {title:'GitHub – ML Project Ideas', url:'https://github.com/topics/machine-learning-projects', desc:'Inspiration'},
+          ]
+        }
+      },
+      {
+        name:'Intermediate Projects (from your notes)',
+        tasks:[
+          {t:'Fake News Detector (NLP + BERT)'},
+          {t:'Bot Detection System (ML + NLP)'},
+          {t:'Text Summarizer (BERT/T5)'},
+          {t:'AI Art Generator (GAN)'},
+          {t:'Sentiment Analysis API', n:true},
+          {t:'Image Classification REST API', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'Nicholas Renotte – Computer Vision Projects', url:'https://www.youtube.com/playlist?list=PLgNJO2hghbmhUeJuv7PyVYgzhlgt2TcSr', desc:'Playlist'},
+            {title:'Patrick Loeber – NLP Projects', url:'https://www.youtube.com/watch?v=vsXMDCEfmTc', desc:'Video'},
+          ],
+          web:[
+            {title:'Papers with Code – Reproduce SOTA', url:'https://paperswithcode.com/', desc:'Research'},
+            {title:'Kaggle Datasets', url:'https://www.kaggle.com/datasets', desc:'Data'},
+          ]
+        }
+      },
+      {
+        name:'Advanced / Capstone Projects',
+        tasks:[
+          {t:'Build a RAG-powered LLM Chatbot', n:true},
+          {t:'Industry-specific ML pipeline (end-to-end)'},
+          {t:'Deploy model to cloud with CI/CD', n:true},
+          {t:'Stock Price Predictor (LSTM + Deployment)', n:true},
+          {t:'Contribute to open-source ML project', n:true},
+          {t:'Enter a Kaggle competition', n:true},
+        ],
+        resources:{
+          youtube:[
+            {title:'freeCodeCamp – Build and Deploy ML App', url:'https://www.youtube.com/watch?v=1T3pKNmbgTQ', desc:'Video'},
+            {title:'Tina Huang – How to build a portfolio', url:'https://www.youtube.com/watch?v=oV3ZqBey3OQ', desc:'Video'},
+          ],
+          web:[
+            {title:'Kaggle – Competitions', url:'https://www.kaggle.com/competitions', desc:'Practice'},
+            {title:'Towards Data Science – Project Ideas', url:'https://towardsdatascience.com/tag/project', desc:'Inspiration'},
+            {title:'GitHub Portfolio Guide', url:'https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile', desc:'Docs'},
+          ]
+        }
+      },
+    ]
+  },
+];
+
+// ── STATE ──
+const currentUser = localStorage.getItem('aiml_roadmap_user') || null;
+const authToken = localStorage.getItem('aiml_roadmap_token') || null;
+
+const GUEST_KEY = 'aiml_roadmap_v2_guest';
+const USER_KEY = currentUser ? `aiml_roadmap_v2_${currentUser}` : GUEST_KEY;
+
+// Copy guest progress to user progress if logging in for the first time on this device
+if (currentUser && !localStorage.getItem(USER_KEY)) {
+  const guestState = localStorage.getItem(GUEST_KEY) || localStorage.getItem('aiml_roadmap_v2');
+  if (guestState) {
+    localStorage.setItem(USER_KEY, guestState);
+  }
+}
+
+const STATE_KEY = USER_KEY;
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); } catch(e) { state = {}; }
+
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+// ── BUILD DOM ──
+const main = document.getElementById('mainContent');
+
+PHASES.forEach((phase, pi) => {
+  const card = document.createElement('div');
+  card.className = 'phase-card';
+  card.id = phase.id;
+
+  const totalTasks = phase.modules.reduce((s, m) => s + m.tasks.length, 0);
+
+  card.innerHTML = `
+    <div class="phase-header" data-phase="${phase.id}">
+      <span class="phase-num" style="background:${phase.color}22;color:${phase.color};border:1px solid ${phase.color}44">
+        ${String(pi+1).padStart(2,'0')}
+      </span>
+      <span class="phase-title-text">${phase.emoji} ${phase.title}</span>
+      <span class="phase-meta">
+        <span class="phase-timeline">${phase.timeline}</span>
+        <span class="phase-count" id="pcount_${phase.id}">0/${totalTasks}</span>
+      </span>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+      </svg>
+    </div>
+    <div class="phase-body" id="pbody_${phase.id}"></div>
+  `;
+
+  const body = card.querySelector(`#pbody_${phase.id}`);
+
+  phase.modules.forEach((mod, mi) => {
+    const modId = `${phase.id}_m${mi}`;
+    const resId = `res_${modId}`;
+
+    const modDiv = document.createElement('div');
+    modDiv.className = 'module';
+
+    // Task list
+    const taskHTML = mod.tasks.map((task, ti) => {
+      const tid = `${modId}_t${ti}`;
+      const done = !!state[tid];
+      return `
+        <li class="task-item${done?' done':''}" data-tid="${tid}" style="--c:${phase.color}">
+          <div class="task-cb" style="${done?`border-color:${phase.color};background:${phase.color}`:''}"></div>
+          <span class="task-label">${task.t}</span>
+          ${task.n ? '<span class="new-badge">NEW</span>' : ''}
+        </li>`;
+    }).join('');
+
+    // Resources
+    const ytLinks = mod.resources.youtube.map(r =>
+      `<a class="resource-link" href="${r.url}" target="_blank" rel="noopener">
+        <span class="resource-icon yt">▶</span>
+        ${r.title}
+        <span class="resource-desc">${r.desc}</span>
+      </a>`).join('');
+
+    const webLinks = mod.resources.web.map(r =>
+      `<a class="resource-link" href="${r.url}" target="_blank" rel="noopener">
+        <span class="resource-icon web">🔗</span>
+        ${r.title}
+        <span class="resource-desc">${r.desc}</span>
+      </a>`).join('');
+
+    modDiv.innerHTML = `
+      <div class="module-header">
+        <span class="module-name">📌 ${mod.name}</span>
+        <button class="resources-toggle" data-res="${resId}">📚 Resources</button>
+      </div>
+      <ul class="task-list">${taskHTML}</ul>
+      <div class="resources-panel" id="${resId}">
+        <div class="resources-section-title">▶ YOUTUBE</div>
+        ${ytLinks}
+        <div class="resources-section-title">🔗 WEBSITES & DOCS</div>
+        ${webLinks}
+      </div>
+    `;
+
+    if (mi < phase.modules.length - 1) {
+      modDiv.insertAdjacentHTML('beforeend', '<hr class="module-divider">');
+    }
+
+    body.appendChild(modDiv);
+  });
+
+  // Stats bar
+  const statsBar = document.createElement('div');
+  statsBar.className = 'stats-bar';
+  statsBar.innerHTML = `
+    <span class="stat">Phase progress: <strong id="pstat_${phase.id}">—</strong></span>
+    <button class="btn-reset" data-reset="${phase.id}">Reset phase</button>
+  `;
+  card.appendChild(statsBar);
+
+  main.appendChild(card);
+});
+
+// ── EVENT: phase header toggle ──
+document.querySelectorAll('.phase-header').forEach(h => {
+  h.addEventListener('click', () => {
+    const id = h.dataset.phase;
+    const body = document.getElementById(`pbody_${id}`);
+    const chevron = h.querySelector('.chevron');
+    const isOpen = body.classList.toggle('open');
+    h.classList.toggle('open', isOpen);
+    chevron.classList.toggle('open', isOpen);
+  });
+});
+
+// open first phase by default
+const first = document.querySelector('.phase-header');
+if (first) first.click();
+
+// ── EVENT: task toggle ──
+document.querySelectorAll('.task-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const tid = item.dataset.tid;
+    const done = !state[tid];
+    state[tid] = done;
+    saveState();
+    item.classList.toggle('done', done);
+    const cb = item.querySelector('.task-cb');
+    const c = getComputedStyle(item).getPropertyValue('--c').trim();
+    cb.style.borderColor = done ? c : '';
+    cb.style.background = done ? c : '';
+    updateAll();
+  });
+});
+
+// ── EVENT: resources toggle ──
+document.querySelectorAll('.resources-toggle').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const panel = document.getElementById(btn.dataset.res);
+    const open = panel.classList.toggle('open');
+    btn.textContent = open ? '✕ Close' : '📚 Resources';
+  });
+});
+
+// ── EVENT: reset ──
+document.querySelectorAll('[data-reset]').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const pid = btn.dataset.reset;
+    const phase = PHASES.find(p => p.id === pid);
+    phase.modules.forEach((mod, mi) => {
+      mod.tasks.forEach((_, ti) => {
+        const tid = `${pid}_m${mi}_t${ti}`;
+        delete state[tid];
+      });
+    });
+    saveState();
+    document.querySelectorAll('.task-item').forEach(item => {
+      if (item.dataset.tid.startsWith(pid)) {
+        item.classList.remove('done');
+        const cb = item.querySelector('.task-cb');
+        cb.style.borderColor = '';
+        cb.style.background = '';
+      }
+    });
+    updateAll();
+  });
+});
+
+// ── UPDATE COUNTS ──
+function updateAll() {
+  let globalDone = 0, globalTotal = 0;
+
+  PHASES.forEach(phase => {
+    let pDone = 0, pTotal = 0;
+    phase.modules.forEach((mod, mi) => {
+      mod.tasks.forEach((_, ti) => {
+        const tid = `${phase.id}_m${mi}_t${ti}`;
+        pTotal++;
+        if (state[tid]) pDone++;
+      });
+    });
+    globalDone += pDone;
+    globalTotal += pTotal;
+
+    const pct = pTotal ? Math.round(pDone/pTotal*100) : 0;
+    const el = document.getElementById(`pcount_${phase.id}`);
+    if (el) el.textContent = `${pDone}/${pTotal}`;
+    const sel = document.getElementById(`pstat_${phase.id}`);
+    if (sel) sel.textContent = `${pDone}/${pTotal} (${pct}%)`;
+    const navEl = document.getElementById(`nav${PHASES.indexOf(phase)+1}`);
+    if (navEl) navEl.textContent = `${pct}%`;
+  });
+
+  const pct = globalTotal ? globalDone/globalTotal*100 : 0;
+  document.getElementById('globalBar').style.width = pct + '%';
+  document.getElementById('globalDone').textContent = `${globalDone} completed`;
+  document.getElementById('globalTotal').textContent = `${globalTotal} total topics`;
+}
+
+// ── UPDATE TASK ITEMS DOM ──
+function updateTaskItemsDOM() {
+  document.querySelectorAll('.task-item').forEach(item => {
+    const tid = item.dataset.tid;
+    const done = !!state[tid];
+    item.classList.toggle('done', done);
+    const cb = item.querySelector('.task-cb');
+    const c = getComputedStyle(item).getPropertyValue('--c').trim();
+    if (cb) {
+      cb.style.borderColor = done ? c : '';
+      cb.style.background = done ? c : '';
+    }
+  });
+}
+
+// Modify updateAll to refresh DOM
+const originalUpdateAll = updateAll;
+updateAll = function() {
+  originalUpdateAll();
+  updateTaskItemsDOM();
+};
+
+updateAll();
+
+// ── BACKEND SYNC LOGIC ──
+const BACKEND_URL = window.location.protocol.startsWith('http') ? window.location.origin : 'http://127.0.0.1:5000';
+
+const heroSyncBtn = document.getElementById('heroSyncBtn');
+const syncStatusDot = document.getElementById('syncStatusDot');
+const syncUserText = document.getElementById('syncUserText');
+
+function updateSyncUI() {
+  if (currentUser && authToken) {
+    syncStatusDot.classList.add('active');
+    syncUserText.innerHTML = `Auto-saved to Cloud (<strong>${currentUser}</strong>) | <span id="logoutLink" style="color:var(--p6); text-decoration:underline; cursor:pointer;">Logout</span>`;
+    heroSyncBtn.title = "Cloud synchronization is active";
+    heroSyncBtn.classList.add('logged-in');
+
+    const logoutLink = document.getElementById('logoutLink');
+    if (logoutLink) {
+      logoutLink.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (confirm(`Logged in as ${currentUser}. Would you like to logout?`)) {
+          logout();
+        }
+      });
+    }
+  } else {
+    syncStatusDot.classList.remove('active');
+    syncUserText.textContent = "Sync to Cloud";
+    heroSyncBtn.title = "Click to sign in and save progress to the cloud";
+    heroSyncBtn.classList.remove('logged-in');
+  }
+}
+
+function logout() {
+  localStorage.removeItem('aiml_roadmap_user');
+  localStorage.removeItem('aiml_roadmap_token');
+  localStorage.removeItem('aiml_roadmap_guest_mode');
+  localStorage.removeItem('aiml_roadmap_dismiss_warning');
+  updateSyncUI();
+  window.location.href = '/login';
+}
+
+async function uploadStateToCloud() {
+  if (!currentUser || !authToken) return;
+  try {
+    const response = await fetch(`${BACKEND_URL}/api/progress`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authToken}`
+      },
+      body: JSON.stringify({ state })
+    });
+    if (response.status === 401) {
+      logout();
+    }
+  } catch (err) {
+    console.error("Failed to upload state to cloud:", err);
+  }
+}
+
+async function syncWithCloud() {
+  if (!currentUser || !authToken) return;
+  try {
+    const response = await fetch(`${BACKEND_URL}/api/progress`, {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${authToken}`
+      }
+    });
+
+    if (response.status === 401) {
+      logout();
+      return;
+    }
+
+    if (!response.ok) {
+      console.error("Failed to fetch cloud progress");
+      return;
+    }
+
+    const data = await response.json();
+    const cloudState = data.state || {};
+
+    let merged = false;
+    // Union-merge state
+    for (const key in cloudState) {
+      if (cloudState[key] && !state[key]) {
+        state[key] = true;
+        merged = true;
+      }
+    }
+    for (const key in state) {
+      if (state[key] && !cloudState[key]) {
+        merged = true;
+      }
+    }
+
+    if (merged) {
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch(e) {}
+      updateAll();
+    }
+
+    // Push the fully merged state back to cloud
+    await uploadStateToCloud();
+  } catch (err) {
+    console.error("Error during cloud synchronization:", err);
+  }
+}
+
+// Intercept saveState to auto-sync to cloud in background
+const originalSaveState = saveState;
+saveState = function() {
+  originalSaveState();
+  if (currentUser && authToken) {
+    uploadStateToCloud();
+  }
+};
+
+// Sync on page load if logged in
+if (currentUser && authToken) {
+  syncWithCloud();
+}
+
+// ── GUEST WARNING BANNER ──
+function showGuestWarning() {
+  const isGuest = !currentUser || !authToken;
+  const isDismissed = localStorage.getItem('aiml_roadmap_dismiss_warning') === 'true';
+  
+  if (isGuest && !isDismissed) {
+    const banner = document.createElement('div');
+    banner.className = 'guest-warning-banner';
+    banner.id = 'guestWarningBanner';
+    banner.innerHTML = `
+      <div class="guest-warning-text">
+        <span>⚠️ <strong>Note:</strong> Your progress is currently stored only in this browser's local storage. Please log in to the website to sync your data to the cloud.</span>
+        <a href="/login" class="guest-warning-btn-login">Log In / Sign Up</a>
+      </div>
+      <button class="guest-warning-close" id="dismissWarningBtn" title="Dismiss warning and store locally">✕</button>
+    `;
+    
+    const main = document.getElementById('mainContent');
+    if (main) {
+      main.insertBefore(banner, main.firstChild);
+      
+      document.getElementById('dismissWarningBtn').addEventListener('click', () => {
+        banner.remove();
+        localStorage.setItem('aiml_roadmap_dismiss_warning', 'true');
+      });
+    }
+  }
+}
+
+showGuestWarning();
+
+// ── SYNC BUTTON INTERACTION ──
+heroSyncBtn.addEventListener('click', () => {
+  if (!currentUser || !authToken) {
+    window.location.href = '/login';
+  }
+});
+
+updateSyncUI();
+</script>
+
+</body>
+</html>

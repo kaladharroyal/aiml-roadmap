@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - AI/ML Roadmap Sync</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #07090f;
+  --card: #0f1420;
+  --card-hover: #151c2c;
+  --border: #1c2840;
+  --text: #dde4f0;
+  --muted: #5a6a85;
+  --faint: #1a2235;
+  --p1: #4f8ef7;
+  --p2: #22d3ee;
+  --p3: #a78bfa;
+  --p4: #34d399;
+  --p6: #f87171;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── GLOWING MESH BACKGROUND ── */
+.bg-glow-1 {
+  position: absolute;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(79,142,247,0.15) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(40px);
+  animation: float 20s infinite ease-in-out alternate;
+}
+.bg-glow-2 {
+  position: absolute;
+  bottom: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(167,139,250,0.12) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(40px);
+  animation: float 25s infinite ease-in-out alternate-reverse;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 50px) scale(1.1); }
+}
+
+/* ── LOGIN CARD ── */
+.login-card {
+  background: rgba(15, 20, 32, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10;
+  position: relative;
+  transition: border-color 0.3s;
+}
+.login-card:hover {
+  border-color: rgba(79,142,247,0.3);
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--p1);
+  margin-bottom: 12px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-align: center;
+  margin-bottom: 24px;
+  background: linear-gradient(120deg, #4f8ef7, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab.active {
+  color: var(--text);
+  border-bottom: 2px solid var(--p1);
+  font-weight: 600;
+}
+
+/* ── FORM CONTROL ── */
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.form-control {
+  width: 100%;
+  background: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.15s;
+}
+.form-control:focus {
+  border-color: var(--p1);
+  background: rgba(26,34,53,0.8);
+  box-shadow: 0 0 0 2px rgba(79,142,247,0.15);
+}
+
+.error-msg {
+  color: var(--p6);
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: none;
+  background: rgba(248,113,113,0.1);
+  border: 1px solid rgba(248,113,113,0.2);
+  padding: 10px 12px;
+  border-radius: 6px;
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--p1), var(--p3));
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.submit-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79,142,247,0.25);
+}
+.submit-btn:active {
+  transform: translateY(0);
+}
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.footer-link {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.footer-link:hover {
+  color: var(--text);
+}
+</style>
+<script>
+// Redirect immediately if already authenticated
+if (localStorage.getItem('aiml_roadmap_token')) {
+  window.location.href = '/';
+}
+</script>
+</head>
+<body>
+
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+
+<div class="login-card">
+  <div class="eyebrow">Mastery Sync</div>
+  <h1>AI/ML Roadmap</h1>
+  
+  <div class="tabs">
+    <div class="tab active" id="tabLogin">Login</div>
+    <div class="tab" id="tabRegister">Sign Up</div>
+  </div>
+  
+  <div class="error-msg" id="authError"></div>
+  
+  <form id="authForm">
+    <div class="form-group">
+      <label for="authUsername">Username</label>
+      <input type="text" id="authUsername" class="form-control" placeholder="Enter your username" required autocomplete="username" minlength="3">
+    </div>
+    
+    <div class="form-group">
+      <label for="authPassword">Password</label>
+      <input type="password" id="authPassword" class="form-control" placeholder="Enter your password" required autocomplete="current-password" minlength="5">
+    </div>
+    
+    <button type="submit" class="submit-btn" id="authSubmitBtn">Log In</button>
+  </form>
+  
+  <a href="/" class="footer-link" id="guestLink">← Return to Local Roadmap</a>
+</div>
+
+<script>
+const BACKEND_URL = window.location.protocol.startsWith('http') ? window.location.origin : 'http://127.0.0.1:5000';
+
+const tabLogin = document.getElementById('tabLogin');
+const tabRegister = document.getElementById('tabRegister');
+const authForm = document.getElementById('authForm');
+const authUsername = document.getElementById('authUsername');
+const authPassword = document.getElementById('authPassword');
+const authSubmitBtn = document.getElementById('authSubmitBtn');
+const authError = document.getElementById('authError');
+
+let activeTab = 'login';
+
+function setTab(tab) {
+  activeTab = tab;
+  authError.style.display = 'none';
+  if (tab === 'login') {
+    tabLogin.classList.add('active');
+    tabRegister.classList.remove('active');
+    authSubmitBtn.textContent = 'Log In';
+  } else {
+    tabRegister.classList.add('active');
+    tabLogin.classList.remove('active');
+    authSubmitBtn.textContent = 'Sign Up';
+  }
+}
+
+tabLogin.addEventListener('click', () => setTab('login'));
+tabRegister.addEventListener('click', () => setTab('register'));
+
+authForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  authError.style.display = 'none';
+  
+  const username = authUsername.value.trim();
+  const password = authPassword.value;
+  const endpoint = activeTab === 'login' ? '/api/auth/login' : '/api/auth/register';
+
+  try {
+    authSubmitBtn.disabled = true;
+    authSubmitBtn.textContent = activeTab === 'login' ? 'Logging in...' : 'Registering...';
+
+    const response = await fetch(`${BACKEND_URL}${endpoint}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Authentication failed');
+    }
+
+    // Success
+    localStorage.setItem('aiml_roadmap_user', data.username);
+    localStorage.setItem('aiml_roadmap_token', data.token);
+    localStorage.removeItem('aiml_roadmap_guest_mode');
+
+    // Redirect to main page
+    window.location.href = '/';
+  } catch (err) {
+    authError.textContent = err.message;
+    authError.style.display = 'block';
+    // Trigger shake animation restart
+    authError.style.animation = 'none';
+    authError.offsetHeight; // Trigger reflow
+    authError.style.animation = null;
+  } finally {
+    authSubmitBtn.disabled = false;
+    authSubmitBtn.textContent = activeTab === 'login' ? 'Log In' : 'Sign Up';
+  }
+});
+
+// Guest mode click handler
+document.getElementById('guestLink').addEventListener('click', (e) => {
+  e.preventDefault();
+  const proceed = confirm("Warning: Your progress will not be stored in the cloud. Please log in to the website to secure and sync your roadmap data.\n\nDo you still want to proceed to the local roadmap?");
+  if (proceed) {
+    localStorage.setItem('aiml_roadmap_guest_mode', 'true');
+    window.location.href = '/';
+  }
+});
+</script>
+
+</body>
+</html>
